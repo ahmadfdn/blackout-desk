@@ -93,6 +93,55 @@ export function createDeskRenderer(dom) {
     });
   }
 
+  function renderDossierRail(state) {
+    if (dom.streakPill) {
+      dom.streakPill.classList.toggle('hidden', state.parStreak < 1);
+      dom.streakPill.textContent = `★ ×${state.parStreak}`;
+    }
+
+    if (dom.dossierCaseList) {
+      dom.dossierCaseList.innerHTML = '';
+      state.shift.cases.forEach((c, idx) => {
+        const li = document.createElement('li');
+        li.className = 'dossier-case-row';
+        li.dataset.caseIndex = String(idx);
+        const res = state.results.find((r) => r.code === c.code);
+        const isActive = idx === state.caseIndex && state.screen === 'desk';
+        if (isActive) li.classList.add('active');
+        if (res?.isPar) li.classList.add('solved-par');
+
+        const shortCode = c.code.replace('CABLE ', '').replace('WIRE ', '');
+        const wordText = res ? res.answer : `${c.answer.length} LETTERS`;
+        const badgeText = res ? (res.isPar ? '★' : '✓') : isActive ? '●' : '·';
+        const badgeClass = res?.isPar ? 'par' : isActive ? 'active-dot' : '';
+
+        li.innerHTML = `
+          <span class="dossier-row-code">${shortCode}</span>
+          <span class="dossier-row-word ${res ? '' : 'pending'}">${wordText}</span>
+          <span class="dossier-row-badge ${badgeClass}">${badgeText}</span>
+        `;
+        dom.dossierCaseList.appendChild(li);
+      });
+    }
+
+    if (dom.ghostWordChips) {
+      dom.ghostWordChips.innerHTML = '';
+      if (state.ghostWords.length === 0) {
+        const empty = document.createElement('span');
+        empty.className = 'ghost-empty';
+        empty.textContent = 'Carve any extra real word to log +150';
+        dom.ghostWordChips.appendChild(empty);
+      } else {
+        state.ghostWords.slice(-6).forEach((gw) => {
+          const chip = document.createElement('span');
+          chip.className = 'ghost-chip';
+          chip.textContent = gw;
+          dom.ghostWordChips.appendChild(chip);
+        });
+      }
+    }
+  }
+
   function renderBarBudget(state) {
     const { par, maxBars } = state.currentCase;
     const used = state.bars.length;
@@ -189,6 +238,10 @@ export function createDeskRenderer(dom) {
 
       if (revealedHints.includes(idx)) {
         cell.classList.add('hinted');
+        const hb = document.createElement('span');
+        hb.className = 'hint-badge';
+        hb.textContent = 'KEEP';
+        cell.appendChild(hb);
       }
       if (!caseSolved && state.keyboardMode && idx === cursorIndex) {
         cell.classList.add('kbd-cursor');
@@ -198,6 +251,12 @@ export function createDeskRenderer(dom) {
       }
       if (previewRange && idx >= previewMin && idx <= previewMax) {
         cell.classList.add('preview-ink');
+        if (idx === previewMax) {
+          const nib = document.createElement('span');
+          nib.className = 'nib-tag';
+          nib.textContent = `✎ ${previewMax - previewMin + 1}`;
+          cell.appendChild(nib);
+        }
       }
 
       const glyph = document.createElement('span');
@@ -294,7 +353,10 @@ export function createDeskRenderer(dom) {
     dom.summaryCaption.textContent = summary.rank.caption;
     dom.summaryScore.textContent = summary.totalScore.toLocaleString('en-US');
     dom.summarySeals.textContent = `${summary.parSeals} / ${summary.totalCases}`;
-    dom.summaryHints.textContent = String(summary.totalHints);
+    if (dom.summaryGhosts) {
+      const gc = summary.ghostWords.length;
+      dom.summaryGhosts.textContent = gc > 0 ? `${gc} (+${gc * 150})` : '0';
+    }
     dom.summaryBest.textContent = summary.bestScore.toLocaleString('en-US');
 
     dom.summaryLedger.innerHTML = '';
@@ -332,6 +394,7 @@ export function createDeskRenderer(dom) {
     dom.clueText.textContent = state.currentCase.clue;
     dom.targetLengthBadge.textContent = `${state.currentCase.answer.length} LETTERS`;
 
+    renderDossierRail(state);
     renderBarBudget(state);
     renderDispatchBoard(
       state,

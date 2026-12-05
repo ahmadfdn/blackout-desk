@@ -34,6 +34,9 @@ function collectDomReferences() {
     muteBtn: document.getElementById('muteBtn'),
     muteIcon: document.getElementById('muteIcon'),
     deskView: document.getElementById('deskView'),
+    streakPill: document.getElementById('streakPill'),
+    dossierCaseList: document.getElementById('dossierCaseList'),
+    ghostWordChips: document.getElementById('ghostWordChips'),
     telegramSlip: document.getElementById('telegramSlip'),
     caseCode: document.getElementById('caseCode'),
     caseOrigin: document.getElementById('caseOrigin'),
@@ -62,7 +65,7 @@ function collectDomReferences() {
     summaryCaption: document.getElementById('summaryCaption'),
     summaryScore: document.getElementById('summaryScore'),
     summarySeals: document.getElementById('summarySeals'),
-    summaryHints: document.getElementById('summaryHints'),
+    summaryGhosts: document.getElementById('summaryGhosts'),
     summaryBest: document.getElementById('summaryBest'),
     summaryLedger: document.getElementById('summaryLedger'),
     playNextShiftBtn: document.getElementById('playNextShiftBtn'),
@@ -120,10 +123,11 @@ function bootBlackoutDesk() {
     },
     onPaintBar(start, end, x, y) {
       interaction = { previewRange: null, hoveredBarIndex: -1 };
-      const { changed, solvedNow } = paintBar(state, start, end);
+      const { changed, solvedNow, ghostFoundNow } = paintBar(state, start, end);
       if (changed) {
         audio.playMarkerStroke(Math.abs(end - start) + 1);
-        burstNearBoard(x, y, '#141311', 12);
+        burstNearBoard(x, y, ghostFoundNow ? '#c99a3a' : '#141311', ghostFoundNow ? 18 : 12);
+        if (ghostFoundNow && !solvedNow) audio.playHintScribble();
         if (solvedNow) handleSolveEffects();
       }
       refresh();
@@ -281,6 +285,17 @@ function bootBlackoutDesk() {
     const pip = event.target.closest('.case-pip');
     if (!pip) return;
     const idx = Number(pip.dataset.caseIndex);
+    if (Number.isNaN(idx)) return;
+    state.screen = 'desk';
+    loadCaseIntoState(state, idx);
+    audio.playPaperFlip();
+    refresh();
+  });
+
+  dom.dossierCaseList.addEventListener('click', (event) => {
+    const row = event.target.closest('.dossier-case-row');
+    if (!row) return;
+    const idx = Number(row.dataset.caseIndex);
     if (Number.isNaN(idx)) return;
     state.screen = 'desk';
     loadCaseIntoState(state, idx);

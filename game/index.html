@@ -52,71 +52,135 @@
 
       <!-- Main Desk Workspace -->
       <main id="deskView" class="desk-stage">
-        <section class="telegram-slip" id="telegramSlip" aria-label="Active dispatch">
-          <!-- Decorative paper details -->
-          <div class="binder-holes" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <div class="paperclip" aria-hidden="true"></div>
-
-          <!-- Slip Top Strip -->
-          <div class="slip-masthead">
-            <span class="masthead-wire">WESTERN BUREAU OF CABLES · ARCHIVE FORM 19-B</span>
-            <span class="masthead-rule">BLACK OUT UNWANTED LETTERS · STAY AT PAR · SURVIVING LETTERS SPELL THE CLUE</span>
-          </div>
-          <div class="slip-meta">
-            <div class="meta-left">
-              <span id="caseCode" class="case-code">CABLE #01-A</span>
-              <span class="meta-dot">·</span>
-              <span id="caseOrigin" class="case-origin">VIENNA DESK · 01:12</span>
+        <div class="desk-workspace">
+          <!-- Left Archival Manila Shift Dossier Rail -->
+          <aside class="dossier-rail" aria-label="Shift dossier log">
+            <div class="rail-header">
+              <span class="rail-title">SHIFT DOSSIER</span>
+              <span id="streakPill" class="streak-pill hidden">★ ×1</span>
             </div>
 
-            <div class="bar-budget" id="barBudget">
-              <span class="budget-caption">INK BARS</span>
-              <div id="barPips" class="bar-pips"></div>
-              <span id="barCounterText" class="budget-text">0 / 2 · PAR 1</span>
+            <ol id="dossierCaseList" class="dossier-case-list"></ol>
+
+            <div class="ghost-margin">
+              <div class="ghost-header">
+                <span class="ghost-title">GHOST WORDS</span>
+                <span class="ghost-bonus">+150 EA</span>
+              </div>
+              <div id="ghostWordChips" class="ghost-chips">
+                <span class="ghost-empty">Carve any extra real word to log a bonus</span>
+              </div>
             </div>
-          </div>
 
-          <!-- Clue Strip -->
-          <div class="clue-band">
-            <span class="clue-tag">CLUE</span>
-            <p id="clueText" class="clue-text">Wax light for a dark desk</p>
-            <span id="targetLengthBadge" class="length-badge">6 LETTERS</span>
-          </div>
-
-          <!-- Interactive Redaction Dispatch Area -->
-          <div class="dispatch-frame">
-            <div id="dispatchBoard" class="dispatch-board" role="application" aria-label="Dispatch letters. Drag across letters to paint a blackout bar."></div>
-          </div>
-
-          <!-- Extracted Surviving Letters Readout -->
-          <div class="extraction-zone">
-            <div class="extraction-header">
-              <span class="extraction-label">SURVIVING MESSAGE</span>
-              <span id="extractionCount" class="extraction-count">25 / 6 LETTERS</span>
+            <!-- Illustrated Felt Censor Marker & Proofreader Pencil -->
+            <div class="tool-tray" aria-hidden="true">
+              <svg viewBox="0 0 210 56" width="100%" height="56" xmlns="http://www.w3.org/2000/svg">
+                <!-- Broad-tipped India Ink Censor Marker -->
+                <g transform="translate(4, 5)">
+                  <rect x="0" y="5" width="142" height="17" rx="4" fill="#181614" stroke="#0c0b0a" stroke-width="1"/>
+                  <rect x="6" y="7" width="130" height="3.5" rx="1.5" fill="rgba(255,255,255,0.14)"/>
+                  <text x="14" y="17" fill="#d9b25f" font-family="Courier New, monospace" font-size="8.5" font-weight="bold" letter-spacing="1.4">INDIA INK NO.7</text>
+                  <rect x="142" y="5" width="13" height="17" fill="#c99a3a"/>
+                  <rect x="145" y="6" width="3" height="15" fill="#f3d689" opacity="0.6"/>
+                  <polygon points="155,7 172,9 175,16 155,20" fill="#100f0e"/>
+                  <path d="M174 12 C182 10, 194 12, 200 15" stroke="#141311" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+                </g>
+                <!-- Emerald Proofreader Pencil -->
+                <g transform="translate(8, 34)">
+                  <rect x="0" y="3" width="14" height="10" rx="2" fill="#c2544a"/>
+                  <rect x="14" y="3" width="8" height="10" fill="#c99a3a"/>
+                  <rect x="22" y="3" width="128" height="10" fill="#1b7852"/>
+                  <rect x="22" y="5" width="128" height="2.2" fill="#35a978" opacity="0.55"/>
+                  <text x="36" y="10.8" fill="#e6faef" font-family="Courier New, monospace" font-size="6.8" font-weight="bold" letter-spacing="1.1">PROOFREADER H</text>
+                  <polygon points="150,3 166,8 150,13" fill="#e8cfa0"/>
+                  <polygon points="161,6.4 166,8 161,9.6" fill="#1b7852"/>
+                </g>
+              </svg>
             </div>
-            <div id="extractedSlots" class="extracted-slots"></div>
-          </div>
+          </aside>
 
-          <!-- Editorial Feedback & Next Case Action -->
-          <div id="feedbackStrip" class="feedback-strip status-empty">
-            <div class="feedback-copy">
-              <strong id="feedbackHeadline" class="feedback-headline">CARVE A 6-LETTER WORD IN 1 BAR</strong>
-              <span id="feedbackDetail" class="feedback-detail">Drag across unwanted letters to paint a black censor bar. Click any bar to lift it.</span>
+          <!-- Centerpiece Perforated Telegram Slip -->
+          <section class="telegram-slip" id="telegramSlip" aria-label="Active dispatch">
+            <div class="perforation-edge" aria-hidden="true"></div>
+            <div class="binder-holes" aria-hidden="true">
+              <span></span><span></span><span></span>
             </div>
-            <button id="nextCaseBtn" class="next-case-btn hidden" type="button">
-              <span>NEXT CABLE →</span>
-              <kbd>Enter</kbd>
-            </button>
-          </div>
+            <div class="paperclip" aria-hidden="true"></div>
 
-          <!-- Rubber Stamp Overlay (appears on solve) -->
-          <div id="stampBadge" class="stamp-badge hidden" aria-live="polite">
-            <span id="stampTitle" class="stamp-title">DECLASSIFIED</span>
-            <span id="stampSub" class="stamp-sub">★ PAR SEAL · +1350</span>
-          </div>
-        </section>
+            <!-- Slip Masthead & Metadata -->
+            <div class="slip-masthead">
+              <span class="masthead-wire">WESTERN BUREAU OF CABLES · FORM 19-B</span>
+              <span class="masthead-rule">BLACK OUT LETTERS · STAY AT PAR · SURVIVING LETTERS SPELL THE CLUE</span>
+            </div>
+
+            <div class="slip-meta">
+              <div class="meta-left">
+                <span id="caseCode" class="case-code">CABLE #01-A</span>
+                <span class="meta-dot">·</span>
+                <span id="caseOrigin" class="case-origin">VIENNA DESK · 01:12</span>
+              </div>
+
+              <div class="bar-budget" id="barBudget">
+                <span class="budget-caption">INK BARS</span>
+                <div id="barPips" class="bar-pips"></div>
+                <span id="barCounterText" class="budget-text">0 / 2 · PAR 1</span>
+              </div>
+            </div>
+
+            <!-- Clue Band -->
+            <div class="clue-band">
+              <span class="clue-tag">CLUE</span>
+              <p id="clueText" class="clue-text">Wax light for a dark desk</p>
+              <span id="targetLengthBadge" class="length-badge">6 LETTERS</span>
+            </div>
+
+            <!-- Interactive Redaction Dispatch Area -->
+            <div class="dispatch-frame">
+              <div id="dispatchBoard" class="dispatch-board" role="application" aria-label="Dispatch letters. Drag across letters to paint a blackout bar."></div>
+            </div>
+
+            <!-- Extracted Surviving Letters Readout -->
+            <div class="extraction-zone">
+              <div class="extraction-header">
+                <span class="extraction-label">SURVIVING MESSAGE</span>
+                <span id="extractionCount" class="extraction-count">25 / 6 LETTERS</span>
+              </div>
+              <div id="extractedSlots" class="extracted-slots"></div>
+            </div>
+
+            <!-- Editorial Feedback & Next Case Action -->
+            <div id="feedbackStrip" class="feedback-strip status-empty">
+              <div class="feedback-copy">
+                <strong id="feedbackHeadline" class="feedback-headline">CARVE A 6-LETTER WORD IN 1 BAR</strong>
+                <span id="feedbackDetail" class="feedback-detail">Drag across unwanted letters to paint a black censor bar. Click any bar to lift it.</span>
+              </div>
+              <button id="nextCaseBtn" class="next-case-btn hidden" type="button">
+                <span>NEXT CABLE →</span>
+                <kbd>Enter</kbd>
+              </button>
+            </div>
+
+            <!-- 3D Embossed Wax Seal + Rubber Stamp Overlay (appears on solve) -->
+            <div id="stampBadge" class="stamp-badge hidden" aria-live="polite">
+              <svg class="wax-seal-svg" viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#f5d37d"/>
+                    <stop offset="55%" stop-color="#c48a1e"/>
+                    <stop offset="100%" stop-color="#7c4e08"/>
+                  </radialGradient>
+                </defs>
+                <path d="M32 3 L38 7 L45 5 L49 11 L56 13 L56 20 L61 25 L58 32 L61 39 L56 44 L56 51 L49 53 L45 59 L38 57 L32 61 L26 57 L19 59 L15 53 L8 51 L8 44 L3 39 L6 32 L3 25 L8 20 L8 13 L15 11 L19 5 L26 7 Z" fill="url(#waxGrad)" stroke="#683e05" stroke-width="1.5"/>
+                <circle cx="32" cy="32" r="20" fill="none" stroke="rgba(255,244,205,0.65)" stroke-width="1.5"/>
+                <text x="32" y="38" text-anchor="middle" fill="#fff7da" font-family="Georgia, serif" font-size="22" font-weight="bold">★</text>
+              </svg>
+              <div class="stamp-text-box">
+                <span id="stampTitle" class="stamp-title">PAR SEAL</span>
+                <span id="stampSub" class="stamp-sub">★ 2/2 BARS · +1400</span>
+              </div>
+            </div>
+          </section>
+        </div>
 
         <!-- Bottom Desk Action Bar -->
         <footer class="desk-toolbar">
@@ -130,13 +194,13 @@
               <kbd>R</kbd>
             </button>
             <button id="hintBtn" class="tool-btn accent" type="button">
-              <span>PENCIL HINT</span>
+              <span>PROOFREADER HINT</span>
               <kbd>H</kbd>
             </button>
           </div>
 
           <div class="controls-legend">
-            <span><strong>Drag</strong> across letters to redact</span>
+            <span><strong>Drag</strong> letters to paint ink</span>
             <span class="legend-sep">·</span>
             <span><strong>Click</strong> a black bar to lift it</span>
             <span class="legend-sep">·</span>
@@ -148,7 +212,7 @@
       <!-- End-of-Shift Dossier Summary -->
       <section id="summaryView" class="summary-stage hidden" aria-label="Shift summary">
         <div class="dossier-folder">
-          <div class="folder-tab">SHIFT DOSSIER · ARCHIVED</div>
+          <div class="folder-tab">SHIFT DOSSIER · ARCHIVED &amp; SEALED</div>
           <div class="summary-grid">
             <div class="summary-left">
               <div class="summary-stamp-ring">
@@ -161,19 +225,19 @@
               <div class="summary-stats">
                 <div class="stat-box">
                   <span class="stat-label">SHIFT SCORE</span>
-                  <strong id="summaryScore" class="stat-value">8,100</strong>
+                  <strong id="summaryScore" class="stat-value">8,730</strong>
                 </div>
                 <div class="stat-box">
                   <span class="stat-label">PAR SEALS</span>
                   <strong id="summarySeals" class="stat-value">6 / 6</strong>
                 </div>
                 <div class="stat-box">
-                  <span class="stat-label">HINTS USED</span>
-                  <strong id="summaryHints" class="stat-value">0</strong>
+                  <span class="stat-label">GHOST WORDS</span>
+                  <strong id="summaryGhosts" class="stat-value">0</strong>
                 </div>
                 <div class="stat-box">
                   <span class="stat-label">BEST RECORD</span>
-                  <strong id="summaryBest" class="stat-value">8,100</strong>
+                  <strong id="summaryBest" class="stat-value">8,730</strong>
                 </div>
               </div>
 
@@ -208,7 +272,7 @@
           <div class="twist-box">
             <div class="twist-label">THE TWIST — LIMITED-STROKE REDACTION</div>
             <p class="twist-desc">
-              Instead of adding letters, <strong>black out unwanted letters</strong> inside a real telegram so the surviving letters spell the secret answer across word boundaries. You only get a strict budget of <strong>disjoint black bars</strong> — adjacent marks fuse into one bar!
+              Instead of adding letters, <strong>black out unwanted letters</strong> inside a real telegram so the surviving letters spell the secret answer across word boundaries. You only get a strict budget of <strong>disjoint black bars</strong> — touching bars automatically fuse into one!
             </p>
             <div class="demo-visual">
               <div class="demo-row">
@@ -229,7 +293,7 @@
               <h3>RULES OF THE DESK</h3>
               <ol class="rules-list">
                 <li><strong>Read the Clue &amp; Length:</strong> Every cable hides one exact English word across its letters (spaces are ignored).</li>
-                <li><strong>Drag to Blackout:</strong> Paint black ink bars across unwanted letters. Touching bars automatically merge into one continuous bar.</li>
+                <li><strong>Drag to Blackout:</strong> Paint chisel-tip ink bars across unwanted letters. Touching bars merge into one continuous bar.</li>
                 <li><strong>Par Seals &amp; Ghost Words:</strong> Clear at or under <strong>Par</strong> to build a Gold Par Streak; carving any other real English word logs a <strong>+150 Ghost Word</strong> bonus!</li>
               </ol>
             </div>
@@ -241,7 +305,7 @@
                 <li><kbd>Click Bar</kbd> Lift and remove that blackout bar</li>
                 <li><kbd>← / →</kbd> Move brass keyboard cursor</li>
                 <li><kbd>Space</kbd> / <kbd>Enter</kbd> Anchor &amp; slash a bar (or advance)</li>
-                <li><kbd>Z</kbd> Undo · <kbd>R</kbd> Clear all ink · <kbd>H</kbd> Proofreader hint</li>
+                <li><kbd>Z</kbd> Undo · <kbd>R</kbd> Clear ink · <kbd>H</kbd> Proofreader hint</li>
               </ul>
             </div>
           </div>
