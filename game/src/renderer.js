@@ -2,7 +2,7 @@
 // Renders the telegram slip, continuous blackout bars, live surviving-letter slots,
 // case pips, shift summary ledger, and subtle ink-fleck / stamp-dust effects.
 
-import { findBarContaining } from './redaction.js';
+import { findBarContaining, previewSurvivingWithStroke } from './redaction.js';
 import { getShiftSummary } from './state.js';
 
 export function createDeskRenderer(dom) {
@@ -70,6 +70,7 @@ export function createDeskRenderer(dom) {
 
   function renderHeader(state) {
     dom.shiftNameLabel.textContent = state.shift.name;
+    dom.dailyWireBtn.classList.toggle('active', Boolean(state.isDaily));
     dom.scoreValue.textContent = state.totalScore.toLocaleString('en-US');
     dom.sealsValue.textContent = `${state.parSeals}/${state.shift.cases.length}`;
     dom.muteIcon.textContent = state.muted ? '✕' : '♪';
@@ -211,10 +212,16 @@ export function createDeskRenderer(dom) {
     }
   }
 
-  function renderExtractedMessage(state) {
+  function renderExtractedMessage(state, previewRange = null) {
     const targetLen = state.currentCase.answer.length;
-    const { word } = state.evaluation;
-    dom.extractionCount.textContent = `${word.length} / ${targetLen} LETTERS`;
+    const isPreviewing = Boolean(previewRange && !state.caseSolved);
+    const active = isPreviewing
+      ? previewSurvivingWithStroke(state.dispatch, state.bars, previewRange)
+      : state.evaluation;
+    const { word } = active;
+    dom.extractionCount.textContent = isPreviewing
+      ? `PREVIEW: ${word.length} / ${targetLen} LETTERS`
+      : `${word.length} / ${targetLen} LETTERS`;
     dom.extractedSlots.innerHTML = '';
 
     if (word.length > targetLen + 5) {
@@ -238,6 +245,8 @@ export function createDeskRenderer(dom) {
         tile.textContent = ch;
         if (state.caseSolved) {
           tile.classList.add('solved-tile');
+        } else if (isPreviewing) {
+          tile.classList.add('preview-tile');
         } else if (i >= targetLen) {
           tile.classList.add('overflow-tile');
         }
@@ -329,7 +338,7 @@ export function createDeskRenderer(dom) {
       interaction.previewRange || null,
       interaction.hoveredBarIndex !== undefined ? interaction.hoveredBarIndex : -1,
     );
-    renderExtractedMessage(state);
+    renderExtractedMessage(state, interaction.previewRange || null);
     renderFeedbackAndStamp(state);
   }
 

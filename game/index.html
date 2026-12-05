@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <canvas id="deskCanvas" class="desk-canvas" aria-hidden="true"></canvas>
     <div id="app" class="desk-shell">
       <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
 
@@ -16,7 +17,7 @@
           <div class="brand-badge" aria-hidden="true">■</div>
           <div class="brand-copy">
             <h1 class="brand-title">BLACKOUT</h1>
-            <p class="brand-sub">THE CENSOR'S DESK · LIMITED-STROKE WORDPLAY</p>
+            <p class="brand-sub">THE CENSOR'S DESK · INK REDACTION</p>
           </div>
         </div>
 
@@ -25,6 +26,7 @@
             <button id="prevShiftBtn" class="icon-chip" type="button" title="Previous shift" aria-label="Previous shift">‹</button>
             <span id="shiftNameLabel" class="shift-label">SHIFT I · NIGHT CABLE</span>
             <button id="nextShiftBtn" class="icon-chip" type="button" title="Next shift" aria-label="Next shift">›</button>
+            <button id="dailyWireBtn" class="daily-chip" type="button" title="Play today's seeded Daily Wire">DAILY</button>
           </div>
           <div id="casePips" class="case-pips" aria-label="Case progress"></div>
         </div>
@@ -58,6 +60,10 @@
           <div class="paperclip" aria-hidden="true"></div>
 
           <!-- Slip Top Strip -->
+          <div class="slip-masthead">
+            <span class="masthead-wire">WESTERN BUREAU OF CABLES · ARCHIVE FORM 19-B</span>
+            <span class="masthead-rule">BLACK OUT UNWANTED LETTERS · STAY AT PAR · SURVIVING LETTERS SPELL THE CLUE</span>
+          </div>
           <div class="slip-meta">
             <div class="meta-left">
               <span id="caseCode" class="case-code">CABLE #01-A</span>
@@ -223,25 +229,25 @@
               <h3>RULES OF THE DESK</h3>
               <ol class="rules-list">
                 <li><strong>Read the Clue &amp; Length:</strong> Every cable hides one exact English word across its letters (spaces are ignored).</li>
-                <li><strong>Drag to Blackout:</strong> Paint a black ink bar across unwanted letters. Overlapping or touching bars automatically merge into one bar.</li>
-                <li><strong>Beat Ink Par:</strong> Carve the secret word within the max bar limit — solve at or under <strong>Par</strong> to earn a Gold Par Seal (★).</li>
+                <li><strong>Drag to Blackout:</strong> Paint black ink bars across unwanted letters. Touching bars automatically merge into one continuous bar.</li>
+                <li><strong>Par Seals &amp; Ghost Words:</strong> Clear at or under <strong>Par</strong> to build a Gold Par Streak; carving any other real English word logs a <strong>+150 Ghost Word</strong> bonus!</li>
               </ol>
             </div>
 
             <div class="briefing-panel">
               <h3>CONTROLS (MOUSE &amp; KEYBOARD)</h3>
               <ul class="controls-list">
-                <li><kbd>Drag</kbd> Paint a black ink bar across letters</li>
+                <li><kbd>Drag</kbd> Paint a black ink bar (with live word preview)</li>
                 <li><kbd>Click Bar</kbd> Lift and remove that blackout bar</li>
                 <li><kbd>← / →</kbd> Move brass keyboard cursor</li>
                 <li><kbd>Space</kbd> / <kbd>Enter</kbd> Anchor &amp; slash a bar (or advance)</li>
-                <li><kbd>Z</kbd> Undo · <kbd>R</kbd> Clear all ink · <kbd>H</kbd> Pencil hint</li>
+                <li><kbd>Z</kbd> Undo · <kbd>R</kbd> Clear all ink · <kbd>H</kbd> Proofreader hint</li>
               </ul>
             </div>
           </div>
 
           <div class="briefing-footer">
-            <span class="footer-note">3 Curated Shifts · 18 Handcrafted Dispatches · 100% Offline</span>
+            <span class="footer-note">3 Curated Shifts + Seeded Daily Wire · 100% Offline</span>
             <button id="startDeskBtn" class="action-cta primary" type="button">RETURN TO DESK →</button>
           </div>
         </div>

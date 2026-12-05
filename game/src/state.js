@@ -1,6 +1,7 @@
 // BLACKOUT: Censor's Desk — Shift Progression, Undo History, and Clerk Ranking
 
 import { SHIFTS, getShift, getCase } from './puzzles.js';
+import { generateDailyShift } from './dailyWire.js';
 import {
   parseDispatch,
   applyBarStroke,
@@ -49,13 +50,14 @@ export function computeClerkRank(parSeals, totalCases, hintsUsed) {
   return { title: 'NIGHT APPRENTICE', grade: 'C', caption: 'All cables filed — tighten your strokes to earn Par Seals.' };
 }
 
-export function createGameState(shiftIndex = 0) {
-  const shift = getShift(shiftIndex);
-  const firstCase = getCase(shiftIndex, 0);
+export function createGameState(shiftIndex = 0, isDaily = false) {
+  const shift = isDaily ? generateDailyShift() : getShift(shiftIndex);
+  const firstCase = shift.cases[0];
   const dispatch = parseDispatch(firstCase.sentence);
 
   return {
     screen: 'desk', // 'desk' | 'howto' | 'summary'
+    isDaily,
     shiftIndex: shiftIndex % SHIFTS.length,
     caseIndex: 0,
     shift,
@@ -70,6 +72,9 @@ export function createGameState(shiftIndex = 0) {
     cursorIndex: 0,
     anchorIndex: null,
     keyboardMode: false,
+    ghostWords: [],
+    ghostBonusScore: 0,
+    parStreak: 0,
     results: [], // { code, answer, par, barsUsed, isPar, hintsUsed, score }
     totalScore: 0,
     parSeals: 0,
@@ -80,7 +85,7 @@ export function createGameState(shiftIndex = 0) {
 }
 
 export function loadCaseIntoState(state, caseIndex) {
-  const nextCase = getCase(state.shiftIndex, caseIndex);
+  const nextCase = state.shift.cases[caseIndex % state.shift.cases.length];
   const dispatch = parseDispatch(nextCase.sentence);
   state.caseIndex = caseIndex;
   state.currentCase = nextCase;
@@ -96,8 +101,8 @@ export function loadCaseIntoState(state, caseIndex) {
   return state;
 }
 
-export function startShift(state, shiftIndex) {
-  const fresh = createGameState(shiftIndex);
+export function startShift(state, shiftIndex, isDaily = false) {
+  const fresh = createGameState(shiftIndex, isDaily);
   Object.assign(state, fresh, { muted: state.muted });
   return state;
 }
@@ -149,10 +154,23 @@ export function usePencilHint(state) {
 function finalizeEvaluation(state) {
   const ev = evaluateRedaction(state.currentCase, state.dispatch, state.bars, isValidEnglishWord);
   state.evaluation = ev;
+  let ghostFoundNow = false;
+  if (ev.ghostWord && !state.ghostWords.includes(ev.ghostWord)) {
+    state.ghostWords.push(ev.ghostWord);
+    state.ghostBonusScore += 150;
+    state.totalScore += 150;
+    ghostFoundNow = true;
+  }
+
   const solvedNow = ev.status === 'solved_par' || ev.status === 'solved';
   if (solvedNow && !state.caseSolved) {
     state.caseSolved = true;
-    const score = computeCaseScore(state.currentCase.par, ev.barCount, state.hintsUsedOnCase);
+    const score = computeCaseScore(
+      state.currentCase.par,
+      ev.barCount,
+      state.hintsUsedOnCase,
+      state.parStreak,
+    );
     state.results.push({
       code: state.currentCase.code,
       answer: state.currentCase.answer,
@@ -164,10 +182,15 @@ function finalizeEvaluation(state) {
       score,
     });
     state.totalScore += score;
-    if (ev.isPar) state.parSeals += 1;
+    if (ev.isPar) {
+      state.parSeals += 1;
+      state.parStreak += 1;
+    } else {
+      state.parStreak = 0;
+    }
     state.totalHints += state.hintsUsedOnCase;
   }
-  return { changed: true, solvedNow };
+  return { changed: true, solvedNow, ghostFoundNow };
 }
 
 export function advanceAfterSolve(state) {
@@ -193,6 +216,7 @@ export function getShiftSummary(state) {
     parSeals: state.parSeals,
     totalCases,
     totalHints: state.totalHints,
+    ghostWords: state.ghostWords,
     rank,
     bestScore: Math.max(state.bestRecord.bestScore || 0, state.totalScore),
   };

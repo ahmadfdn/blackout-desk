@@ -15,14 +15,17 @@ import {
   advanceAfterSolve,
 } from './state.js';
 import { createDeskRenderer } from './renderer.js';
+import { createDeskScene } from './deskScene.js';
 import { createFoleyAudio } from './audio.js';
 import { attachDeskInput } from './input.js';
 
 function collectDomReferences() {
   return {
+    deskCanvas: document.getElementById('deskCanvas'),
     fxCanvas: document.getElementById('fxCanvas'),
     prevShiftBtn: document.getElementById('prevShiftBtn'),
     nextShiftBtn: document.getElementById('nextShiftBtn'),
+    dailyWireBtn: document.getElementById('dailyWireBtn'),
     shiftNameLabel: document.getElementById('shiftNameLabel'),
     casePips: document.getElementById('casePips'),
     scoreValue: document.getElementById('scoreValue'),
@@ -73,12 +76,17 @@ function collectDomReferences() {
 function bootBlackoutDesk() {
   const dom = collectDomReferences();
   const state = createGameState(0);
+  const deskScene = createDeskScene(dom.deskCanvas);
   const renderer = createDeskRenderer(dom);
   const audio = createFoleyAudio();
   let interaction = { previewRange: null, hoveredBarIndex: -1 };
 
+  deskScene.start();
   renderer.resizeFxCanvas();
-  window.addEventListener('resize', () => renderer.resizeFxCanvas());
+  window.addEventListener('resize', () => {
+    deskScene.resize();
+    renderer.resizeFxCanvas();
+  });
 
   function refresh() {
     renderer.renderAll(state, interaction);
@@ -251,14 +259,20 @@ function bootBlackoutDesk() {
 
   dom.prevShiftBtn.addEventListener('click', () => {
     const nextIdx = (state.shiftIndex - 1 + SHIFTS.length) % SHIFTS.length;
-    startShift(state, nextIdx);
+    startShift(state, nextIdx, false);
     audio.playPaperFlip();
     refresh();
   });
 
   dom.nextShiftBtn.addEventListener('click', () => {
     const nextIdx = (state.shiftIndex + 1) % SHIFTS.length;
-    startShift(state, nextIdx);
+    startShift(state, nextIdx, false);
+    audio.playPaperFlip();
+    refresh();
+  });
+
+  dom.dailyWireBtn.addEventListener('click', () => {
+    startShift(state, state.shiftIndex, true);
     audio.playPaperFlip();
     refresh();
   });

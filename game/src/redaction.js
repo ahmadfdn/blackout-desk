@@ -226,8 +226,9 @@ export function evaluateRedaction(caseData, dispatch, bars, isValidWord) {
         keptIndices,
         barCount,
         isPar: false,
-        headline: `REAL WORD "${word}" — NOT THIS CLUE`,
-        detail: `Clever find! Re-check the clue: "${caseData.clue}".`,
+        ghostWord: word,
+        headline: `GHOST WORD "${word}" LOGGED (+150) — KEEP HUNTING`,
+        detail: `Real word uncovered! Now match the clue: "${caseData.clue}".`,
       };
     }
     return {
@@ -238,6 +239,20 @@ export function evaluateRedaction(caseData, dispatch, bars, isValidWord) {
       isPar: false,
       headline: `${targetLen} LETTERS LEFT: "${word}"`,
       detail: `Not quite right for "${caseData.clue}". Click a bar to lift it and try another span.`,
+    };
+  }
+
+  // Also reward discovering any real 4+ letter English Ghost Word while carving!
+  if (word.length >= 4 && word.length <= 9 && word !== target && isValidWord && isValidWord(word)) {
+    return {
+      status: 'wrong_real_word',
+      word,
+      keptIndices,
+      barCount,
+      isPar: false,
+      ghostWord: word,
+      headline: `GHOST WORD "${word}" LOGGED (+150) · NEED ${targetLen} LETTERS`,
+      detail: `Bonus word discovered! Keep carving toward "${caseData.clue}".`,
     };
   }
 
@@ -283,9 +298,16 @@ export function computeNextHint(caseData, dispatch, bars, revealedIndices) {
   return nextUnrevealed !== undefined ? nextUnrevealed : null;
 }
 
-export function computeCaseScore(par, barsUsed, hintsUsed) {
+export function previewSurvivingWithStroke(dispatch, bars, previewRange) {
+  if (!previewRange) return extractSurviving(dispatch, bars);
+  const nextBars = applyBarStroke(bars, previewRange[0], previewRange[1], dispatch.letterCount);
+  return extractSurviving(dispatch, nextBars);
+}
+
+export function computeCaseScore(par, barsUsed, hintsUsed, streakBefore = 0) {
   const base = 1000;
   const parBonus = barsUsed <= par ? 350 : 0;
+  const streakBonus = barsUsed <= par ? Math.min(250, streakBefore * 50) : 0;
   const hintPenalty = hintsUsed * 120;
-  return Math.max(300, base + parBonus - hintPenalty);
+  return Math.max(300, base + parBonus + streakBonus - hintPenalty);
 }

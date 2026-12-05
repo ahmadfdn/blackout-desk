@@ -7,9 +7,10 @@
 **BLACKOUT — The Censor's Desk** is an original, 100% static & offline limited-stroke letter-redaction word game built for make.fun's *Build a Word Game People Want to Play* bounty. Instead of adding or guessing letters, drag thick India-ink blackout bars across unwanted letters in a 1950s telegraph dispatch so the surviving letters bridge across word boundaries into the secret answer within a strict **Ink Bar Par**.
 
 ## Highlights
-- **Fresh Limited-Stroke Redaction Wordplay (`game/src/redaction.js`)**: Adjacent or overlapping ink strokes automatically merge into one continuous blackout bar; exact DP optimal-bar solver verifies every Par and powers diegetic green proofreader hints.
-- **18 Handcrafted Noir Dispatches (`game/src/puzzles.js`, `game/src/dictionary.js`)**: 3 curated shifts × 6 telegram cases with built-in offline English dictionary validation for alternate carved words.
-- **Tactile Editorial Desk UI (`game/src/renderer.js`, `game/src/input.js`, `game/src/audio.js`)**: Warm letterpress cream paper, subtle ghost bleed-through under matte ink bars, live surviving-letter extraction tiles, gold `PAR SEAL` rubber stamps, full mouse + keyboard play, and procedural WebAudio analog desk foley.
+- **1950s Censor's Desk Atmosphere (`game/src/deskScene.js`, `game/src/renderer.js`)**: Procedural walnut desk & stitched green leather blotter with brass corner guards, glowing emerald banker's lamp beam with drifting dust motes, resting chisel-tip censor marker, crimson ink pad, warm paper bleed-through, and gold `PAR SEAL` rubber stamps.
+- **Fresh Limited-Stroke Redaction Wordplay (`game/src/redaction.js`, `game/src/state.js`)**: Adjacent ink strokes automatically fuse into one continuous bar, dragging shows a live surviving-letter preview, carving alternate valid English words logs **+150 Ghost Word** bonuses, consecutive Par clears build a **Par Streak**, and an exact DP solver powers diegetic green proofreader hints.
+- **3 Curated Shifts + Seeded Daily Wire (`game/src/puzzles.js`, `game/src/dailyWire.js`, `game/src/dictionary.js`)**: 18 handcrafted noir dispatches plus a deterministic offline Daily Wire generator verified by the DP Par solver.
+- **Zero-Dependency Analog Desk Foley (`game/src/audio.js`, `game/src/input.js`)**: Procedural WebAudio felt-tip strokes, bar lifts, pencil hints, paper flips, and rubber-stamp thuds with full mouse + keyboard controls.
 
 ## Run it
 
